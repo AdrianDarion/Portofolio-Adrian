@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Adrian Darion — Portofolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+  <div class="nav-top">
+    <a href="#beranda" class="brand"><span class="dot"></span>AD<span style="color:var(--blue-300)">.</span>dev</a>
+    <div class="nav-actions" id="navActions">
+      <select id="langSelect" class="lang-select" aria-label="Pilih bahasa">
+        <option value="id">🇮🇩 ID</option>
+        <option value="en">🇬🇧 EN</option>
+        <option value="zh">🇨🇳 中文</option>
+        <option value="ja">🇯🇵 日本語</option>
+        <option value="th">🇹🇭 ไทย</option>
+      </select>
+      <button class="btn btn-ghost" id="btnSignIn" onclick="openModal('signin')" data-i18n="btn.signin">Sign In</button>
+      <button class="btn btn-primary" id="btnSignUp" onclick="openModal('signup')" data-i18n="btn.signup">Daftar</button>
+      <div class="user-chip" id="userChip" style="display:none;">
+        <span class="user-chip-name" id="userChipName"></span>
+        <button class="btn btn-ghost" id="btnLogout" data-i18n="btn.logout">Logout</button>
+      </div>
+      <button class="burger" id="burgerBtn" aria-label="Buka menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+  <div class="nav-bottom" id="navBottom">
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#beranda" class="active" data-i18n="nav.beranda">Beranda</a></li>
+      <li><a href="#tentang" data-i18n="nav.tentang">Tentang</a></li>
+      <li><a href="#perjalanan" data-i18n="nav.perjalanan">Perjalanan</a></li>
+      <li><a href="#skills" data-i18n="nav.skills">Skills</a></li>
+      <li><a href="#layanan" data-i18n="nav.layanan">Layanan</a></li>
+      <li><a href="#proyek" data-i18n="nav.projek">Projek</a></li>
+      <li><a href="#pengalaman" data-i18n="nav.pengalaman">Pengalaman</a></li>
+      <li><a href="#badminton" data-i18n="nav.badminton">Badminton</a></li>
+      <li><a href="#prestasi" data-i18n="nav.prestasi">Prestasi</a></li>
+      <li><a href="#faq" data-i18n="nav.faq">FAQ</a></li>
+      <li><a href="#komunitas" data-i18n="nav.komunitas">Komunitas</a></li>
+      <li><a href="#kontak" data-i18n="nav.kontak">Kontak</a></li>
+    </ul>
+  </div>
+</header>
+
+<section class="hero" id="beranda">
+  <canvas id="network"></canvas>
+  <div class="wrap hero-grid">
+    <div class="hero-inner">
+      <div class="eyebrow" data-i18n="hero.eyebrow">Portofolio Pribadi</div>
+      <h1 id="heroH1">Belajar coding, membangun web, dan bereksperimen dengan <span>AI sejak 2024.</span></h1>
+      <div class="hero-rotator" aria-hidden="true"><span id="heroRotatorText"></span><span class="rotator-cursor"></span></div>
+      <p id="heroP">Halo, saya <strong style="color:var(--ice)">Adrian Darion</strong> — pelajar yang mulai tertarik dengan dunia teknologi sejak 2024, mulai dari membuat website hingga mengembangkan bot AI di WhatsApp. Saat ini sedang bersiap melanjutkan sekolah di jurusan komputer.</p>
+      <div class="hero-cta">
+        <a href="#proyek" class="btn btn-primary" data-i18n="btn.lihatProyek">Lihat Proyek</a>
+        <a href="#kontak" class="btn btn-ghost" data-i18n="btn.hubungiSaya">Hubungi Saya</a>
+      </div>
+      <div class="stat-row">
+        <div class="stat"><b>2024</b><span data-i18n="hero.stat1">Mulai Belajar Coding</span></div>
+        <div class="stat"><b>2+</b><span data-i18n="hero.stat2">Proyek Nyata Dibuat</span></div>
+        <div class="stat"><b>1</b><span data-i18n="hero.stat3">AI WhatsApp Buatan Sendiri</span></div>
+      </div>
+    </div>
+    <div class="id-card-stage" id="idCardStage">
+      <svg class="lanyard-svg" id="lanyardSvg" preserveAspectRatio="none">
+        <polyline id="lanyardPath" points="" fill="none" stroke-linecap="round"/>
+      </svg>
+      <div class="id-card" id="idCard">
+        <div class="id-card-hole"></div>
+        <div class="id-card-photo">
+          <img src="foto-adrian-darion.jpg" alt="Adrian Darion" draggable="false">
+        </div>
+        <div class="id-card-name">Adrian Darion</div>
+        <div class="id-card-role" data-i18n="hero.rotator.0">Pelajar & Programmer Otodidak</div>
+        <div class="id-card-tag" data-i18n="idcard.drag">Tarik aku!</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="marquee" aria-hidden="true">
+  <div class="marquee-track" id="marqueeTrack"></div>
+</div>
+
+<section class="section" id="tentang">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow" data-i18n="about.eyebrow">Tentang Saya</div>
+      <h2 data-i18n="about.h2">Sedikit cerita tentang perjalanan saya</h2>
+    </div>
+    <div class="about-grid">
+      <div class="photo-box" id="aboutPhotoBox">
+        <img id="aboutPhotoImg" src="foto-adrian-darion.jpg" alt="Foto Adrian Darion" style="display:block;object-position:center 22%;">
+      </div>
+      <div class="about-text">
+        <p data-i18n="about.p1">Saya mulai tertarik dengan dunia teknologi, khususnya coding, sejak tahun 2024. Berawal dari rasa penasaran, saya belajar secara otodidak lewat berbagai sumber, termasuk YouTube, hingga akhirnya bisa membuat proyek-proyek nyata sendiri.</p>
+        <p data-i18n="about.p2">Dari membuat website sekolah hingga mengembangkan bot AI di WhatsApp yang bisa menjawab pertanyaan, mengenali gambar, dan bahkan membuat game interaktif — saya terus mencoba hal baru. Sekarang saya sedang bersiap untuk melanjutkan pendidikan di jurusan komputer agar bisa lebih serius mendalami bidang ini.</p>
+      </div>
+      <div class="info-card">
+        <div class="row"><span data-i18n="about.lokasiLabel">Lokasi</span><span>Pontianak, Indonesia</span></div>
+        <div class="row"><span data-i18n="about.peranLabel">Peran</span><span data-i18n="about.peranValue">Pelajar & Programmer Otodidak</span></div>
+        <div class="row"><span data-i18n="about.ketersediaanLabel">Ketersediaan</span><span data-i18n="about.ketersediaanValue">Terbuka untuk belajar & kolaborasi</span></div>
+        <div class="row"><span data-i18n="about.emailLabel">Email</span><span>adriandarion22@gmail.com</span></div>
+        <div class="row"><span data-i18n="about.bahasaLabel">Bahasa</span><span data-i18n="about.bahasaValue">Indonesia, Mandarin, Inggris</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section section-alt" id="perjalanan">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow" data-i18n="journey.eyebrow">Journey</div>
+      <h2 data-i18n="journey.h2">Perjalanan saya</h2>
+      <p data-i18n="journey.subtitle">Garis waktu singkat tentang bagaimana perjalanan saya dimulai hingga sekarang.</p>
+    </div>
+    <div class="timeline" id="timelineList"></div>
+  </div>
+</section>
+
+<section class="section" id="skills">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow" data-i18n="skillsSec.eyebrow">Kemampuan</div>
+      <h2 data-i18n="skillsSec.h2">Skills</h2>
+      <p data-i18n="skillsSec.subtitle">Beberapa kemampuan teknis yang saya kuasai. Sesuaikan persentase dan daftarnya dengan kemampuan Anda.</p>
+    </div>
+    <div class="skills-grid" id="skillsGrid"></div>
+  </div>
+</section>
+
+<section class="section section-alt" id="layanan">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow" data-i18n="services.eyebrow">Apa yang saya tawarkan</div>
+      <h2 data-i18n="services.h2">Layanan</h2>
+      <p data-i18n="services.subtitle">Layanan yang bisa saya bantu kerjakan untuk Anda atau perusahaan Anda.</p>
+    </div>
+    <div class="service-grid" id="serviceGrid"></div>
+  </div>
+</section>
+
+<section class="section" id="proyek">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow" data-i18n="projects.eyebrow">Karya Terpilih</div>
+      <h2 data-i18n="projects.h2">Proyek yang pernah saya kerjakan</h2>
+      <p data-i18n="projects.subtitle">Beberapa contoh proyek. Ganti judul, deskripsi, dan tautan sesuai portofolio Anda sendiri.</p>
+    </div>
+    <div class="proj-grid" id="projGrid"></div>
+  </div>
+</section>
+
+<section class="section section-alt" id="pengalaman">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow" data-i18n="experience.eyebrow">Riwayat Kerja</div>
+      <h2 data-i18n="experience.h2">Pengalaman</h2>
+      <p data-i18n="experience.subtitle">Ringkasan pengalaman kerja atau organisasi yang pernah saya jalani.</p>
+    </div>
+    <div class="exp-list" id="expList"></div>
+  </div>
+</section>
+
+<section class="section" id="badminton">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow" data-i18n="badminton.eyebrow">Di Luar Dunia Coding</div>
+      <h2 data-i18n="badminton.h2">Badminton</h2>
+      <p data-i18n="badminton.subtitle">Selain di bidang teknologi, saya juga aktif bermain badminton, khususnya di kategori ganda (double).</p>
+    </div>
+    <div class="bm-grid">
+      <div class="bm-gallery">
+        <div class="photo-box" id="bmPhotoBox1">
+          <img id="bmImg1" src="smash.jpg" alt="Foto aksi bermain badminton">
+        </div>
+        <div class="photo-box" id="bmPhotoBox2">
+          <img id="bmImg2" src="partner-double.jpg" alt="Foto badminton bersama partner ganda">
+        </div>
+        <div class="photo-box" id="bmPhotoBox3">
+          <img id="bmImg3" src="sepatu-baru.jpg" alt="Foto sepatu badminton">
+        </div>
+      </div>
+      <div>
+        <p style="color:var(--muted);font-size:15px;" data-i18n="badminton.paragraph">Saya bermain badminton di kategori ganda (double) dan sudah beberapa kali mengalahkan tim dari sekolah lain dalam pertandingan antar sekolah.</p>
+        <div class="bm-stats">
+          <div class="bm-stat"><b>8</b><span data-i18n="badminton.stat1">Total Kemenangan</span></div>
+          <div class="bm-stat"><b>4</b><span data-i18n="badminton.stat2">Sekolah Dikalahkan</span></div>
+          <div class="bm-stat"><b data-i18n="badminton.kategoriValue">Ganda</b><span data-i18n="badminton.stat3">Kategori</span></div>
+        </div>
+        <div class="info-card" id="bmSchoolList"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section section-alt" id="prestasi">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow" data-i18n="prestasi.eyebrow">Pencapaian</div>
+      <h2 data-i18n="prestasi.h2">Prestasi saya</h2>
+      <p data-i18n="prestasi.subtitle">Sertifikat dan pencapaian yang pernah saya raih.</p>
+    </div>
+    <div class="ach-grid" id="achGrid"></div>
+    <p class="ach-more-note" data-i18n="prestasi.moreNote">Lebih banyak sertifikat akan ditambahkan seiring waktu.</p>
+  </div>
+</section>
+
+<section class="section" id="faq">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow" data-i18n="faqSec.eyebrow">Pertanyaan Umum</div>
+      <h2 data-i18n="faqSec.h2">FAQ</h2>
+      <p data-i18n="faqSec.subtitle">Beberapa pertanyaan yang sering ditanyakan. Klik untuk membuka jawabannya.</p>
+    </div>
+    <div class="faq-list" id="faqList"></div>
+  </div>
+</section>
+
+<section class="section section-alt" id="komunitas">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow" data-i18n="community.eyebrow">Keterlibatan</div>
+      <h2 data-i18n="community.h2">Komunitas</h2>
+      <p data-i18n="community.subtitle">Komunitas atau organisasi yang pernah dan sedang saya ikuti.</p>
+    </div>
+    <div class="community-grid" id="commGrid"></div>
+  </div>
+</section>
+
+<section class="section" id="kontak">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow" data-i18n="contact.eyebrow">Kontak</div>
+      <h2 data-i18n="contact.h2">Mari berkolaborasi</h2>
+      <p data-i18n="contact.subtitle">Punya proyek atau ide? Kirim pesan melalui form di bawah ini.</p>
+    </div>
+    <div class="contact-grid">
+      <div>
+        <div class="contact-list">
+          <div class="contact-item">
+            <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 6l-10 7L2 6"/><path d="M2 6h20v12H2z"/></svg></div>
+            <div><b data-i18n="contact.emailLabel">Email</b><span>adriandarion22@gmail.com</span></div>
+          </div>
+          <div class="contact-item">
+            <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72c.12.9.33 1.79.63 2.65a2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.43-1.2a2 2 0 012.11-.45c.86.3 1.75.51 2.65.63A2 2 0 0122 16.92z"/></svg></div>
+            <div><b data-i18n="contact.teleponLabel">Telepon</b><span>+62 895-0907-5062</span></div>
+          </div>
+          <div class="contact-item">
+            <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 12-9 12s-9-5-9-12a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg></div>
+            <div><b data-i18n="contact.lokasiLabel">Lokasi</b><span>Pontianak, Indonesia</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="form-card">
+        <form id="contactForm" action="https://formspree.io/f/moeayzqb" method="POST">
+          <div class="field"><label for="cName" data-i18n="contact.formNama">Nama</label><input type="text" id="cName" name="name" required placeholder="Nama lengkap Anda" data-i18n-placeholder="contact.placeholderNama"></div>
+          <div class="field"><label for="cEmail" data-i18n="contact.formEmail">Email</label><input type="email" id="cEmail" name="email" required placeholder="nama@email.com" data-i18n-placeholder="contact.placeholderEmail"></div>
+          <div class="field"><label for="cMsg" data-i18n="contact.formPesan">Pesan</label><textarea id="cMsg" name="message" required placeholder="Tulis pesan Anda di sini..." data-i18n-placeholder="contact.placeholderPesan"></textarea></div>
+          <button type="submit" class="btn btn-primary" id="contactSubmitBtn" style="width:100%;justify-content:center;padding:13px 0;" data-i18n="btn.kirimPesan">Kirim Pesan</button>
+          <p class="form-msg" id="formMsg" data-i18n="contact.successMsg">Terima kasih! Pesan Anda telah terkirim.</p>
+          <p class="form-msg" id="formMsgError" style="color:#f87171;" data-i18n="contact.errorMsg">Gagal mengirim pesan. Silakan coba lagi atau hubungi lewat email/telepon di samping.</p>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <p id="footerText">© 2026 Adrian Darion. Seluruh hak cipta dilindungi.</p>
+    <div class="footer-socials">
+      <a href="#">GitHub</a>
+      <a href="#">LinkedIn</a>
+      <a href="#">Instagram</a>
+    </div>
+  </div>
+</footer>
+
+<div class="modal-overlay" id="modalOverlay">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal()" aria-label="Tutup">✕</button>
+    <div class="modal-tabs">
+      <button id="tabSignin" onclick="switchTab('signin')" class="active" data-i18n="btn.signin">Sign In</button>
+      <button id="tabSignup" onclick="switchTab('signup')" data-i18n="btn.signup">Daftar</button>
+    </div>
+    <div id="paneSignin">
+      <h2 data-i18n="modal.signinTitle">Selamat datang kembali</h2>
+      <p class="sub" data-i18n="modal.signinSub">Masuk untuk melanjutkan.</p>
+      <form id="formSignin">
+        <div class="field"><label data-i18n="modal.emailLabel">Email</label><input type="email" id="signinEmail" required placeholder="nama@email.com" data-i18n-placeholder="contact.placeholderEmail"></div>
+        <div class="field"><label data-i18n="modal.passwordLabel">Kata Sandi</label><input type="password" id="signinPassword" required placeholder="••••••••"></div>
+        <p class="form-note" id="signinError" style="color:#f87171;display:none;"></p>
+        <button class="btn btn-primary" type="submit" id="btnSigninSubmit" data-i18n="btn.masuk">Masuk</button>
+      </form>
+      <p class="form-note"><span data-i18n="modal.noAccount">Belum punya akun?</span> <a href="#" style="color:var(--blue-300)" onclick="switchTab('signup');return false;" data-i18n="modal.daftarLink">Daftar di sini</a></p>
+    </div>
+    <div id="paneSignup" style="display:none;">
+      <h2 data-i18n="modal.signupTitle">Buat akun baru</h2>
+      <p class="sub" data-i18n="modal.signupSub">Isi data di bawah untuk mendaftar.</p>
+      <form id="formSignup">
+        <div class="field"><label data-i18n="modal.namaLabel">Nama</label><input type="text" id="signupName" required placeholder="Nama lengkap" data-i18n-placeholder="modal.namaPlaceholder"></div>
+        <div class="field"><label data-i18n="modal.emailLabel">Email</label><input type="email" id="signupEmail" required placeholder="nama@email.com" data-i18n-placeholder="contact.placeholderEmail"></div>
+        <div class="field"><label data-i18n="modal.passwordLabel">Kata Sandi</label><input type="password" id="signupPassword" required placeholder="Minimal 8 karakter" minlength="6" data-i18n-placeholder="modal.passwordMinPlaceholder"></div>
+        <p class="form-note" id="signupError" style="color:#f87171;display:none;"></p>
+        <button class="btn btn-primary" type="submit" id="btnSignupSubmit" data-i18n="btn.signup">Daftar</button>
+      </form>
+      <p class="form-note"><span data-i18n="modal.hasAccount">Sudah punya akun?</span> <a href="#" style="color:var(--blue-300)" onclick="switchTab('signin');return false;" data-i18n="modal.signinLink">Sign in</a></p>
+    </div>
+  </div>
+</div>
+
+<!-- ============ AI ASSISTANT WIDGET ============ -->
+<button class="ai-fab" id="aiFab" aria-label="Buka AI Assistant">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 2l1.8 4.7L18.5 8.5 13.8 10.3 12 15l-1.8-4.7L5.5 8.5l4.7-1.8L12 2z"/><path d="M19 15l.9 2.3L22.2 18.2l-2.3.9L19 21.4l-.9-2.3-2.3-.9 2.3-.9L19 15z"/></svg>
+</button>
+
+<div class="ai-panel" id="aiPanel">
+  <div class="ai-panel-header">
+    <div class="ai-panel-title">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 2l1.8 4.7L18.5 8.5 13.8 10.3 12 15l-1.8-4.7L5.5 8.5l4.7-1.8L12 2z"/></svg>
+      <span data-i18n="aiChat.title">AI Assistant</span>
+    </div>
+    <div class="ai-panel-actions">
+      <button id="aiClearBtn" title="Bersihkan chat" data-i18n-title="aiChat.clearTitle">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M8 6V4a2 2 0 012-2h4a2 2 0 012 2v2m3 0l-1 14a2 2 0 01-2 2H7a2 2 0 01-2-2L4 6h16z"/></svg>
+      </button>
+      <button id="aiCloseBtn" aria-label="Tutup">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6L6 18M6 6l12 12"/></svg>
+      </button>
+    </div>
+  </div>
+  <div class="ai-panel-messages" id="aiMessages">
+    <div class="ai-empty-state" id="aiEmptyState">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M12 2l1.8 4.7L18.5 8.5 13.8 10.3 12 15l-1.8-4.7L5.5 8.5l4.7-1.8L12 2z"/><path d="M19 15l.9 2.3L22.2 18.2l-2.3.9L19 21.4l-.9-2.3-2.3-.9 2.3-.9L19 15z"/></svg>
+      <p data-i18n="aiChat.emptyTitle">Ada yang mau ditanyakan?</p>
+      <span data-i18n="aiChat.emptySub">Tanya apa saja tentang Adrian, proyeknya, atau hal lain.</span>
+    </div>
+  </div>
+  <form class="ai-panel-input" id="aiForm">
+    <input type="text" id="aiInput" data-i18n-placeholder="aiChat.placeholder" placeholder="Tulis pesan..." autocomplete="off">
+    <button type="submit" id="aiSendBtn" aria-label="Kirim">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 2L11 13"/><path d="M22 2l-7 20-4-9-9-4 20-7z"/></svg>
+    </button>
+  </form>
+</div>
+
+<script src="script.js"></script>
+<script src="ai-chat.js"></script>
+<!-- ============ FIREBASE AUTHENTICATION ============ -->
+<script type="module" src="firebase-auth.js"></script>
+</body>
+</html>
